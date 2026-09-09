@@ -16,12 +16,11 @@ TARGET_CLASSES = ['wildpig', 'monkey', 'dog']
 def main():
     # 1. Initialize System Components
     print("[INFO] Loading YOLO model...")
-    model = YOLO('../model/best.pt')  # Load custom trained model
+    model = YOLO('../model/best.pt')  
     
-    cam = Camera(source=0)  # Use 0 for webcam or RTSP link for CCTV
-    buzzer = Buzzer(pin=18)
+    cam = Camera(source=0)  
+    buzzer = Buzzer(pin=22)
     
-    # In a real setup, tokens should be loaded from a .env file
     notifier = TelegramNotifier(bot_token="YOUR_BOT_TOKEN", chat_id="YOUR_CHAT_ID")
     
     last_alert_time = 0
@@ -34,10 +33,9 @@ def main():
                 break
 
             # 2. Run Inference
-            results = model(frame, conf=0.60) # 60% confidence threshold
+            results = model(frame, conf=0.60)
             
             detected_animals = []
-            
             for result in results:
                 for box in result.boxes:
                     class_id = int(box.cls[0])
@@ -47,7 +45,6 @@ def main():
                         if class_name not in detected_animals:
                             detected_animals.append(class_name)
 
-            # Draw bounding boxes on the frame for visual output
             annotated_frame = results[0].plot()
             cv2.imshow("Wild Animal Detection Feed", annotated_frame)
 
@@ -57,10 +54,8 @@ def main():
                 animal_list = ", ".join(detected_animals).upper()
                 print(f"[ALERT] Intrusion detected: {animal_list}")
 
-                # Trigger deterrence
                 buzzer.trigger_alarm(duration=5)
                 
-                # Capture evidence and notify owner
                 evidence_path = "temp_alert.jpg"
                 cv2.imwrite(evidence_path, annotated_frame)
                 notifier.send_photo(
@@ -70,12 +65,10 @@ def main():
                 
                 last_alert_time = current_time
 
-            # Graceful exit
             if cv2.waitKey(1) & 0xFF == ord('q'):
                 break
 
     finally:
-        # 4. Clean up resources
         cam.release()
         buzzer.cleanup()
         cv2.destroyAllWindows()
