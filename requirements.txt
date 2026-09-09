@@ -1,1 +1,9 @@
+# Machine Learning and Vision
+ultralytics>=8.0.0
+opencv-python>=4.8.0
 
+# API Communication
+requests>=2.31.0
+
+# Hardware (Raspberry Pi)
+rpi-lgpio>=0.4
