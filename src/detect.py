@@ -65,7 +65,7 @@ def main():
                 cv2.imwrite(evidence_path, annotated_frame)
                 notifier.send_photo(
                     image_path=evidence_path, 
-                    caption=f"🚨 ALERT: {animal_list} detected on premises!"
+                    caption=f"ALERT: {animal_list} detected on premises!"
                 )
                 
                 last_alert_time = current_time
