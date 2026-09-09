@@ -228,6 +228,6 @@ smart-wild-animal-detection/
 This project was independently designed, developed and deployed by **Irsya Shah** as part of a personal AI and IoT development project.
 All implementation, testing and deployment were completed independently, including model training, Raspberry Pi setup and real-time monitoring integration.
 
-Full Stack & Backend-Specialist Developer
+Software Developer
 
 LinkedIn : [Irsya Shah](https://www.linkedin.com/in/irsyashah/)
