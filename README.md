@@ -61,16 +61,16 @@ Continuous Monitoring
 
 ## Technologies Used
 
-| Technology                 | Purpose                   |
-| -------------------------- | ------------------------- |
-| Python                     | Main programming language |
-| Raspberry Pi 5             | Edge AI hardware          |
-| OpenCV                     | Image processing          |
-| YOLO11n                    | Object detection model    |
-| Roboflow                   | Dataset management        |
-| Telegram Bot API           | Alert notification        |
-| Raspberry Pi Camera Module | Real-time monitoring      |
-| Active Buzzer Module       | Sound alert system        |
+| **Category** | **Technology** |
+|---|---|
+| Programming Language | Python |
+| Hardware | Raspberry Pi 5 |
+| Image Processing | OpenCV |
+| Object Detection Model | YOLO11n |
+| Dataset Management | Roboflow |
+| Notification System | Telegram Bot API |
+| Camera | Raspberry Pi Camera Module |
+| Alert System | Active Buzzer Module |
 
 ---
 
